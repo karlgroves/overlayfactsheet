@@ -1,28 +1,30 @@
 # overlayfactsheet — Backlog plan
 
-As of 2026-11-28. Tier 6. Tracker: GitHub karlgroves/overlayfactsheet.
-Sources read: 8 open issues, 3 open PRs, memory `backlog/github/karlgroves__overlayfactsheet.md`,
-no Jira, local `origin/main`@589c543 (2026-09-30) and `origin/develop`@8e95190 (2026-11-14),
-`gh pr view` on #1450/#1452/#1453/#1455 (read-only).
-Not checked: a local Hugo build today; the live overlayfactsheet.com content. Refs were not
-fetched.
+As of 2026-11-28, refreshed 2026-12-02. Tracker: GitHub karlgroves/overlayfactsheet.
+Sources read: 8 open issues, 4 open PRs (#1452, #1453, #1455, and #1456, which adds this plan),
+memory `backlog/github/karlgroves__overlayfactsheet.md`, no Jira, `origin/main`@589c543
+(2026-09-30) and `origin/develop`@501d9b9 (2026-12-02), `gh pr view` on
+#1450/#1452/#1453/#1455/#1457 (read-only).
+Not checked: the live overlayfactsheet.com content.
 
 ## Goal
 
 The approved PRs land, and `develop` reaches `main` in one content release. Then the
-fixes already on `develop` (#1448, #885, #111, #1454) are live and their issues close.
+content already on `develop` (#1448's signature, the #885 quotes) and the content in the
+approved PRs (#111's section) is live, and #1448 closes. #885 stays open: it is open-ended.
 Owner-parked research items stay parked.
 
 ## Definition of Done
 
 - [ ] PR #1453 merged (README `config.toml` fix).
 - [ ] PR #1455 merged; `bash scripts/verify-build.sh` runs after `hugo --gc --minify`; #1454 closed.
-- [ ] PR #1452 merged ("What to do instead" section); #111 closed.
+- [ ] PR #1452 merged ("What to do instead" section); #111 closed as Decision 3 says.
 - [ ] Local gate passes on `develop`: `hugo --gc --minify`, then
       `python -m unittest discover -s .github/scripts` (venv with pyyaml), then
       `python .github/scripts/translation_status.py --check`, then `scripts/verify-build.sh`.
-- [ ] Karl merges the `develop` -> `main` release PR. `git merge-base --is-ancestor 0ec27fc origin/main` succeeds.
-- [ ] #1448 and #885 closed after their commits are ancestors of `main`.
+- [ ] Karl merges the `develop` -> `main` release PR.
+      `git merge-base --is-ancestor <develop tip at release> origin/main` succeeds.
+- [ ] #1448 closed after its commit (0ec27fc) is an ancestor of `main`. #885 stays open.
 - [ ] Every merged PR has a `/pr-review` verdict recorded at its head SHA.
 
 Nothing outside this list is required for Done.
@@ -35,20 +37,21 @@ Nothing outside this list is required for Done.
   - #1453 at 660a5bf9: approved. Karl said "Leave it open" (memory 2026-11-14).
   - #1452 at 9a4f9ce1: approved, round 2. Closes #111.
   - #1455 at af25d785: approved, round 2. Karl chose to leave it (memory 2026-11-16). Closes #1454.
-- measured: #885's PR #1450 merged 2026-11-14 into `develop`. #1448's signature landed in
-  0ec27fc (PR #1449) on `develop`.
+- measured: #885 has two partial PRs merged into `develop`, both "Part of #885": #1450
+  (UserWay, 2026-11-14) and #1457 (AudioEye, 2026-12-02, 501d9b9). It stays open; there is
+  still no EqualWeb quote. #1448's signature landed in 0ec27fc (PR #1449) on `develop`.
+- measured: `develop` is the default branch, so a `Closes #N` in a PR closes #N when the PR
+  merges into `develop`, not when it reaches `main`. #1452 says `Closes #111`; #1455 says
+  `Closes #1454`.
 - measured: Actions do run in the karlgroves org (memory 2026-11-14).
-- measured: the main checkout is on `feature/content-revisions` (upstream gone), with
-  untracked `public/`, `.hugo_build.lock`, `package-lock.json`. Pre-existing; do not touch.
-- measured: local branches `issue-drain/425-readability-edits` and
-  `issue-drain/885-other-overlay-quotes` map to merged PRs #1451 and #1450.
 
 ## Finish first: existing work
 
 1. #1453, #1455, #1452: Karl decides whether to merge (Decision 1). If any head moves,
    re-run `/pr-review` first; the verdicts pin the SHAs above.
 2. Then the release PR `develop` -> `main`.
-WIP rule: no new item starts while more than 3 PRs are open. No new PRs are planned.
+WIP rule: no new item starts while more than 3 PRs are open, not counting the PR that adds
+this plan. No new PRs are planned.
 
 ## Work items (in order)
 
@@ -65,7 +68,7 @@ WIP rule: no new item starts while more than 3 PRs are open. No new PRs are plan
 | Ref | Done when | Verify | Size | Depends on |
 |---|---|---|---|---|
 | Release `develop` -> `main` | Karl merges; release tag and notes created by the release workflow | `git log origin/main -1`; `gh release list` | S | Milestone 1, Decision 2 |
-| #1448, #885 close-out | both closed with the merge commit cited | `git merge-base --is-ancestor <fix> origin/main` | S | release |
+| #1448 close-out | closed with the merge commit cited | `git merge-base --is-ancestor 0ec27fc origin/main` | S | release |
 
 Signature fork PRs have empty bodies, so #1448 needs a manual close (memory 2026-11-07).
 
@@ -84,7 +87,11 @@ Signature fork PRs have empty bodies, so #1448 needs a manual close (memory 2026
 1. Merge the three approved PRs #1453, #1455, #1452 now? Recommended: yes; each is
    reviewed and small, and you held them on 2026-11-14/16. Blocks: Milestone 1.
 2. Release `develop` to `main` after that? Recommended: yes; the live site is two months
-   behind and three issues wait on it. Blocks: Milestone 2.
+   behind, #1448 waits on it, and #885's two new quotes are not live. Blocks: Milestone 2.
+3. #111 auto-closes when #1452 merges into `develop`, before the section is on `main`. That
+   breaks the guardrail below. Change #1452's body to `Part of #111` before merging and close
+   #111 after the release, or accept the early close? Recommended: change the body; a body
+   edit does not move the head, so the review verdict stands. Blocks: the #111 Done line.
 
 ## Guardrails against drift
 
@@ -112,3 +119,6 @@ Signature fork PRs have empty bodies, so #1448 needs a manual close (memory 2026
 ## Change log
 
 - 2026-11-28: Created from the backlog (8 issues, 3 PRs, no Jira).
+- 2026-12-02: Refreshed after #1457 merged. #885 stays open (both its PRs are partial), so it
+  leaves the close-out. Added Decision 3 because `develop` is the default branch. Dropped
+  local-checkout notes that had gone stale.
